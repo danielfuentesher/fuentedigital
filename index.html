@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuentes Digital | Soluciones Web y Aplicaciones a Medida</title>
+    <meta name="description" content="Desarrollo web profesional, aplicaciones y sistemas a medida para empresas innovadoras. Transformamos ideas en soluciones digitales.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==============================================
+           VARIABLES CSS Y CONFIGURACIÓN GLOBAL
+        ============================================== */
+        :root {
+            /* Paleta de colores tecnológica */
+            --primary-color: #0066ff;
+            --primary-dark: #0052d4;
+            --primary-light: #3385ff;
+            --accent-color: #00d4ff;
+            --accent-green: #00ff9d;
+            --dark-bg: #0a0f1e;
+            --dark-surface: #12182b;
+            --dark-card: #1a2238;
+            --light-text: #ffffff;
+            --light-text-secondary: rgba(255, 255, 255, 0.8);
+            --light-text-tertiary: rgba(255, 255, 255, 0.6);
+            
+            /* Efectos visuales */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px rgba(0, 102, 255, 0.1);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --glow-effect: 0 0 20px rgba(0, 212, 255, 0.3);
+            
+            /* Tipografía */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Transiciones */
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s ease;
+            
+            /* Bordes */
+            --border-radius-sm: 8px;
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+        }
+
+        /* ==============================================
+           RESET Y ESTILOS BASE
+        ============================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--light-text);
+            background-color: var(--dark-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #0e1525 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Fondo con patrón tecnológico sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 102, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 157, 0.03) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ==============================================
+           TIPOGRAFÍA Y TEXTO
+        ============================================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--light-text) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--light-text);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--light-text);
+        }
+
+        p {
+            color: var(--light-text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--light-text-tertiary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* ==============================================
+           LAYOUT Y CONTENEDORES
+        ============================================== */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-center {
+            text-align: center;
+        }
+
+        .section-center h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* ==============================================
+           COMPONENTES REUTILIZABLES
+        ============================================== */
+        
+        /* Botones */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            border-radius: var(--border-radius);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            z-index: -1;
+            transition: var(--transition-smooth);
+        }
+
+        .btn:hover::before {
+            transform: scale(1.05);
+            box-shadow: var(--glow-effect);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--light-text);
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: var(--light-text);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light-text);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 102, 255, 0.1);
+        }
+
+        .btn-glow {
+            position: relative;
+        }
+
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: var(--border-radius);
+            z-index: -2;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-glow:hover::after {
+            opacity: 1;
+            filter: blur(10px);
+        }
+
+        /* Cards con efecto glassmorphism */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: 40px 30px;
+            transition: var(--transition-smooth);
+            box-shadow: var(--glass-shadow);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: -1;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 102, 255, 0.3);
+            box-shadow: var(--card-shadow), var(--glow-effect);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: var(--light-text);
+        }
+
+        /* ==============================================
+           HEADER Y NAVEGACIÓN MEJORADA
+        ============================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition-smooth);
+            background: rgba(10, 15, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(10, 15, 30, 0.95);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1002;
+        }
+
+        .logo-accent {
+            color: var(--accent-color);
+        }
+
+        /* NAVEGACIÓN DESKTOP */
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--light-text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 8px 0;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-link:hover {
+            color: var(--light-text);
+        }
+
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+
+        .nav-link i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* SUBMENÚS DESKTOP */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 250px;
+            background: var(--dark-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: var(--card-shadow);
+        }
+
+        .submenu::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 20px;
+            width: 12px;
+            height: 12px;
+            background: var(--dark-surface);
+            transform: rotate(45deg);
+            border-left: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .submenu-item {
+            list-style: none;
+        }
+
+        .submenu-link {
+            display: block;
+            padding: 12px 20px;
+            color: var(--light-text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            font-size: 0.95rem;
+        }
+
+        .submenu-link:hover {
+            color: var(--light-text);
+            background: rgba(255, 255, 255, 0.05);
+            padding-left: 25px;
+        }
+
+        .nav-item:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        /* BOTÓN MENÚ HAMBURGUESA */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-text);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1002;
+            transition: var(--transition-fast);
+        }
+
+        .menu-toggle:hover {
+            color: var(--accent-color);
+        }
+
+        /* ==============================================
+           MENÚ MÓVIL COMPLETO CON SUBMENÚS
+        ============================================== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--dark-surface);
+            backdrop-filter: blur(30px);
+            border-left: 1px solid var(--glass-border);
+            padding: 80px 30px 30px;
+            transition: var(--transition-smooth);
+            z-index: 1001;
+            overflow-y: auto;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            z-index: 1000;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mobile-nav-item {
+            list-style: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .mobile-nav-link i {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-nav-link.active i {
+            transform: rotate(180deg);
+        }
+
+        /* SUBMENÚ MÓVIL */
+        .mobile-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding-left: 20px;
+        }
+
+        .mobile-submenu.active {
+            max-height: 500px;
+        }
+
+        .mobile-submenu-item {
+            list-style: none;
+            padding: 5px 0;
+        }
+
+        .mobile-submenu-link {
+            display: block;
+            padding: 12px 0;
+            color: var(--light-text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+            border-left: 2px solid transparent;
+            padding-left: 15px;
+        }
+
+        .mobile-submenu-link:hover {
+            color: var(--light-text);
+            border-left-color: var(--accent-color);
+        }
+
+        /* BOTONES EN MENÚ MÓVIL */
+        .mobile-menu-buttons {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==============================================
+           HERO SECTION
+        ============================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .hero-bg-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--light-text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--light-text-tertiary);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==============================================
+           SERVICIOS SECTION
+        ============================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* ==============================================
+           PROYECTOS SECTION
+        ============================================== */
+        .projects-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 102, 255, 0.05) 100%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            height: 300px;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 30px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* ==============================================
+           BENEFICIOS SECTION
+        ============================================== */
+        .benefits {
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 102, 255, 0.05) 100%);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .benefit-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .benefit-item:hover .benefit-icon-wrapper {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            background: rgba(0, 102, 255, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ==============================================
+           PROCESO SECTION
+        ============================================== */
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+            z-index: 1;
+        }
+
+        .process-step {
+            position: relative;
+            z-index: 2;
+            width: 23%;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--light-text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .step-content {
+            padding: 20px;
+        }
+
+        /* ==============================================
+           SOBRE SECTION
+        ============================================== */
+        .about-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 102, 255, 0.05) 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .about-text h3 {
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            color: var(--accent-green);
+            font-size: 1.2rem;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .tech-visual {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 212, 255, 0.1));
+            border-radius: var(--border-radius-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(0, 102, 255, 0.2) 0%, transparent 50%);
+        }
+
+        /* ==============================================
+           CTA SECTION
+        ============================================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--dark-surface), var(--dark-card));
+            border-radius: var(--border-radius-xl);
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 50px 0;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: var(--light-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* ==============================================
+           FOOTER
+        ============================================== */
+        footer {
+            background: var(--dark-surface);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .footer-logo .logo-accent {
+            color: var(--accent-color);
+        }
+
+        .footer-text {
+            color: var(--light-text-tertiary);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: var(--light-text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        /* ==============================================
+           ANIMACIONES
+        ============================================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ==============================================
+           RESPONSIVE DESIGN
+        ============================================== */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .process-step {
+                width: 48%;
+                margin-bottom: 40px;
+            }
+            
+            .process-timeline::before {
+                display: none;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            /* Ocultar menú desktop en móviles */
+            .nav-desktop {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .cta-section {
+                padding: 60px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 0 15px;
+            }
+            
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .hero-stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .mobile-menu {
+                max-width: 100%;
+                padding: 70px 20px 20px;
+            }
+        }
+    </style>
+    <!-- Iconos de FontAwesome para flechas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- ==============================================
+         HEADER - Navegación mejorada con submenús
+    ============================================== -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">
+                <span class="logo-text">Fuentes</span>
+                <span class="logo-accent">Digital</span>
+            </a>
+            
+            <!-- Navegación Desktop -->
+            <nav class="nav-desktop">
+                <ul class="nav-links">
+                    <li class="nav-item">
+                        <a href="#hero" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#servicios" class="nav-link">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#proyectos" class="nav-link">
+                            Proyectos
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <a href="#proyectos-ecommerce" class="submenu-link">E-commerce</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#proyectos-corporativos" class="submenu-link">Sitios Corporativos</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#proyectos-apps" class="submenu-link">Aplicaciones Web</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#proyectos-sistemas" class="submenu-link">Sistemas a Medida</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#proyectos-todos" class="submenu-link">Ver Todos</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#proceso" class="nav-link">Proceso</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#sobre" class="nav-link">
+                            Recursos
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <a href="#blog" class="submenu-link">Blog Técnico</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#casos-exito" class="submenu-link">Casos de Éxito</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#faq" class="submenu-link">Preguntas Frecuentes</a>
+                            </li>
+                            <li class="submenu-item">
+                                <a href="#herramientas" class="submenu-link">Herramientas Gratuitas</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contacto" class="btn btn-secondary">Contactar</a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Botón Menú Hamburguesa -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Overlay para menú móvil -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    
+    <!-- Menú Móvil -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <li class="mobile-nav-item">
+                <a href="#hero" class="mobile-nav-link">Inicio</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#servicios" class="mobile-nav-link">Servicios</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#proyectos" class="mobile-nav-link" id="projectsToggle">
+                    Proyectos
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="mobile-submenu" id="projectsSubmenu">
+                    <li class="mobile-submenu-item">
+                        <a href="#proyectos-ecommerce" class="mobile-submenu-link">E-commerce</a>
+                    </li>
+                    <li class="mobile-submenu-item">
+                        <a href="#proyectos-corporativos" class="mobile-submenu-link">Sitios Corporativos</a>
+                    </li>
+                    <li class="mobile-submenu-item">
+                        <a href="#proyectos-apps" class="mobile-submenu-link">Aplicaciones Web</a>
+                    </li>
+                    <li class="mobile-submenu-item">
+                        <a href="#proyectos-sistemas" class="mobile-submenu-link">Sistemas a Medida</a>
+                    </li>
+                    <li class="mobile-submenu-item">
+                        <a href="#proyectos-todos" class="mobile-submenu-link">Ver Todos</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#proceso" class="mobile-nav-link">Proceso de Trabajo</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#recursos" class="mobile-nav-link" id="resourcesToggle">
+                    Recursos
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <ul class="mobile-submenu" id="resourcesSubmenu">
+                    <li class="mobile-submenu-item">
+                        <a href="#blog" class="mobile-submenu-link">Blog Técnico</a>
+                    </li>
+                    <li class="mobile-submenu-item">
+                        <a href="#casos-exito" class="mobile-submenu-link">Casos de Éxito</a>
+                    </li>
+                    <li class="mobile-submenu-item">
+                        <a href="#faq" class="mobile-submenu-link">Preguntas Frecuentes</a>
+                    </li>
+                    <li class="mobile-submenu-item">
+                        <a href="#herramientas" class="mobile-submenu-link">Herramientas Gratuitas</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#sobre" class="mobile-nav-link">Sobre Nosotros</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="#contacto" class="mobile-nav-link">Contacto</a>
+            </li>
+        </nav>
+        
+        <div class="mobile-menu-buttons">
+            <a href="https://wa.me/569XXXXXXXX" class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="#contacto" class="btn btn-secondary">Solicitar Cotización</a>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         HERO SECTION
+    ============================================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-bg-grid"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="fade-in">Fuentes Digital</h1>
+                <p class="hero-subtitle fade-in">
+                    Soluciones web, aplicaciones y sistemas a medida para empresas que buscan innovar y crecer en el entorno digital.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="https://wa.me/569XXXXXXXX" class="btn btn-primary btn-glow" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
+                    </a>
+                    <a href="#proyectos" class="btn btn-secondary">Ver Proyectos</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Proyectos</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Personalizado</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Soporte</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         SERVICIOS SECTION
+    ============================================== -->
+    <section id="servicios">
+        <div class="container section-center">
+            <h2 class="fade-in">Nuestros Servicios</h2>
+            <p class="section-subtitle fade-in">
+                Soluciones tecnológicas avanzadas diseñadas específicamente para las necesidades de tu negocio.
+            </p>
+            
+            <div class="services-grid">
+                <div class="glass-card service-card fade-in">
+                    <div class="card-icon">🌐</div>
+                    <h3>Páginas Web Profesionales</h3>
+                    <p>Diseño y desarrollo de sitios web modernos, responsive y optimizados para conversión. Perfectos para establecer tu presencia digital.</p>
+                </div>
+                
+                <div class="glass-card service-card fade-in">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Sistemas Web a Medida</h3>
+                    <p>Plataformas personalizadas para gestión interna, CRMs, ERPs y soluciones específicas de tu industria.</p>
+                </div>
+                
+                <div class="glass-card service-card fade-in">
+                    <div class="card-icon">📱</div>
+                    <h3>Aplicaciones Web / Apps</h3>
+                    <p>Desarrollo de aplicaciones web progresivas (PWA) y apps móviles para conectar con tus clientes de manera eficiente.</p>
+                </div>
+                
+                <div class="glass-card service-card fade-in">
+                    <div class="card-icon">🤖</div>
+                    <h3>Automatización de Procesos</h3>
+                    <p>Digitalización y automatización inteligente de tareas repetitivas para aumentar productividad y reducir costos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         PROYECTOS SECTION (NUEVA SECCIÓN)
+    ============================================== -->
+    <section class="projects-section" id="proyectos">
+        <div class="container section-center">
+            <h2 class="fade-in">Proyectos Destacados</h2>
+            <p class="section-subtitle fade-in">
+                Algunos de los trabajos que hemos desarrollado para nuestros clientes.
+            </p>
+            
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        E-commerce Premium
+                    </div>
+                    <div class="project-overlay">
+                        <h3>Tienda Online Moda</h3>
+                        <p>Plataforma de e-commerce con carrito, pagos online y panel administrativo.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        Sistema CRM
+                    </div>
+                    <div class="project-overlay">
+                        <h3>CRM Empresarial</h3>
+                        <p>Sistema de gestión de clientes con automatización de marketing y reportes.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Laravel</span>
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in">
+                    <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        App Delivery
+                    </div>
+                    <div class="project-overlay">
+                        <h3>App de Delivery</h3>
+                        <p>Aplicación móvil para pedidos a domicilio con seguimiento en tiempo real.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Google Maps API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         BENEFICIOS SECTION
+    ============================================== -->
+    <section class="benefits" id="beneficios">
+        <div class="container section-center">
+            <h2 class="fade-in">¿Por qué elegirnos?</h2>
+            <p class="section-subtitle fade-in">
+                Un enfoque diferente que marca la diferencia en cada proyecto.
+            </p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon-wrapper">
+                        <div class="benefit-icon">👨‍💻</div>
+                    </div>
+                    <h3>Trato Directo</h3>
+                    <p>Comunicación directa con el desarrollador. Sin intermediarios, sin burocracia, solo soluciones claras.</p>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon-wrapper">
+                        <div class="benefit-icon">🎯</div>
+                    </div>
+                    <h3>Personalización Total</h3>
+                    <p>Cada solución se adapta exactamente a tus necesidades. No ofrecemos productos genéricos, sino lo que realmente necesitas.</p>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon-wrapper">
+                        <div class="benefit-icon">📈</div>
+                    </div>
+                    <h3>Escalabilidad Inteligente</h3>
+                    <p>Sistemas diseñados para crecer contigo. Arquitectura modular que permite ampliaciones futuras sin complicaciones.</p>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon-wrapper">
+                        <div class="benefit-icon">🛠️</div>
+                    </div>
+                    <h3>Soporte Continuo</h3>
+                    <p>Acompañamiento completo post-entrega. Soporte técnico, mantenimiento y asesoría permanente para tu éxito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         PROCESO SECTION
+    ============================================== -->
+    <section id="proceso">
+        <div class="container section-center">
+            <h2 class="fade-in">Nuestro Proceso</h2>
+            <p class="section-subtitle fade-in">
+                Una metodología clara y transparente que garantiza resultados de calidad.
+            </p>
+            
+            <div class="process-timeline">
+                <div class="process-step fade-in">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Análisis</h3>
+                        <p>Comprendemos tus objetivos, necesidades y requerimientos técnicos para definir el alcance perfecto.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step fade-in">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Diseño</h3>
+                        <p>Creación de prototipos y diseño UX/UI centrado en la experiencia del usuario y tus objetivos de negocio.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step fade-in">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Desarrollo</h3>
+                        <p>Implementación con las mejores prácticas, testing exhaustivo y control de calidad continuo.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step fade-in">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Entrega</h3>
+                        <p>Implementación, capacitación y soporte continuo para garantizar el éxito a largo plazo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         SOBRE SECTION
+    ============================================== -->
+    <section class="about-section" id="sobre">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-visual scale-in">
+                    <div class="tech-visual"></div>
+                </div>
+                
+                <div class="about-text slide-in-right">
+                    <h2>Sobre Fuentes Digital</h2>
+                    <p>Somos un equipo especializado en transformar desafíos empresariales en soluciones tecnológicas innovadoras.</p>
+                    <p>Con años de experiencia en desarrollo web y aplicaciones, hemos ayudado a decenas de empresas a optimizar sus procesos y crecer en el entorno digital.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Experiencia técnica comprobada</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Enfoque personalizado para cada cliente</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Compromiso con resultados tangibles</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contacto" class="btn btn-primary" style="margin-top: 20px;">
+                        Conoce más sobre nosotros
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         CTA SECTION
+    ============================================== -->
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="fade-in">¿Listo para transformar tu negocio?</h2>
+                <p class="fade-in">
+                    No dejes que las limitaciones tecnológicas frenen tu crecimiento. 
+                    Conversemos sobre cómo podemos crear la solución digital perfecta para tu empresa.
+                </p>
+                
+                <a href="https://wa.me/569XXXXXXXX" class="btn btn-whatsapp btn-glow fade-in" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Iniciar Conversación por WhatsApp
+                </a>
+                
+                <p style="margin-top: 30px; color: var(--light-text-tertiary);" class="fade-in">
+                    Respuesta garantizada en menos de 24 horas
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         FOOTER
+    ============================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span>Fuentes</span>
+                    <span class="logo-accent">Digital</span>
+                </div>
+                
+                <p class="footer-text">
+                    Soluciones tecnológicas avanzadas para empresas innovadoras. 
+                    Transformamos ideas en realidades digitales.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="https://wa.me/569XXXXXXXX" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Fuentes Digital. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==============================================
+         JAVASCRIPT MEJORADO
+    ============================================== -->
+    <script>
+        // ==============================================
+        // CONFIGURACIÓN INICIAL
+        // ==============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Actualizar año en el footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Inicializar componentes
+            initMobileMenu();
+            initScrollAnimations();
+            initScrollSpy();
+            initHeaderScroll();
+            initHeroAnimations();
+            
+            // Validar enlaces de WhatsApp
+            validateWhatsAppLinks();
+            
+            // Inicializar submenús móviles
+            initMobileSubmenus();
+        });
+
+        // ==============================================
+        // MENÚ MÓVIL COMPLETO CON SUBMENÚS
+        // ==============================================
+        function initMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+            
+            if (menuToggle && mobileMenu) {
+                // Toggle del menú
+                menuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('active');
+                    mobileMenuOverlay.classList.toggle('active');
+                    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+                    
+                    // Cambiar ícono
+                    const icon = this.querySelector('i');
+                    if (mobileMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+                
+                // Cerrar menú al hacer clic en overlay
+                mobileMenuOverlay.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                    menuToggle.querySelector('i').classList.remove('fa-times');
+                    menuToggle.querySelector('i').classList.add('fa-bars');
+                });
+                
+                // Cerrar menú al hacer clic en un enlace (excepto los que tienen submenú)
+                mobileLinks.forEach(link => {
+                    if (!link.id.includes('Toggle')) {
+                        link.addEventListener('click', () => {
+                            mobileMenu.classList.remove('active');
+                            mobileMenuOverlay.classList.remove('active');
+                            document.body.style.overflow = '';
+                            menuToggle.querySelector('i').classList.remove('fa-times');
+                            menuToggle.querySelector('i').classList.add('fa-bars');
+                        });
+                    }
+                });
+                
+                // Cerrar menú al presionar Escape
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                        mobileMenuOverlay.classList.remove('active');
+                        document.body.style.overflow = '';
+                        menuToggle.querySelector('i').classList.remove('fa-times');
+                        menuToggle.querySelector('i').classList.add('fa-bars');
+                    }
+                });
+            }
+        }
+
+        // ==============================================
+        // SUBMENÚS MÓVILES
+        // ==============================================
+        function initMobileSubmenus() {
+            const projectsToggle = document.getElementById('projectsToggle');
+            const resourcesToggle = document.getElementById('resourcesToggle');
+            
+            if (projectsToggle) {
+                projectsToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const submenu = document.getElementById('projectsSubmenu');
+                    const icon = this.querySelector('i');
+                    
+                    // Toggle submenú
+                    submenu.classList.toggle('active');
+                    this.classList.toggle('active');
+                    
+                    // Rotar ícono
+                    if (submenu.classList.contains('active')) {
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            }
+            
+            if (resourcesToggle) {
+                resourcesToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const submenu = document.getElementById('resourcesSubmenu');
+                    const icon = this.querySelector('i');
+                    
+                    // Toggle submenú
+                    submenu.classList.toggle('active');
+                    this.classList.toggle('active');
+                    
+                    // Rotar ícono
+                    if (submenu.classList.contains('active')) {
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            }
+            
+            // Cerrar otros submenús al abrir uno nuevo
+            const toggleButtons = document.querySelectorAll('.mobile-nav-link[id$="Toggle"]');
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const thisId = this.id;
+                    
+                    // Cerrar otros submenús
+                    toggleButtons.forEach(otherButton => {
+                        if (otherButton.id !== thisId) {
+                            const otherSubmenuId = otherButton.id.replace('Toggle', 'Submenu');
+                            const otherSubmenu = document.getElementById(otherSubmenuId);
+                            const otherIcon = otherButton.querySelector('i');
+                            
+                            if (otherSubmenu && otherSubmenu.classList.contains('active')) {
+                                otherSubmenu.classList.remove('active');
+                                otherButton.classList.remove('active');
+                                otherIcon.style.transform = 'rotate(0deg)';
+                            }
+                        }
+                    });
+                });
+            });
+        }
+
+        // ==============================================
+        // ANIMACIONES AL HACER SCROLL
+        // ==============================================
+        function initScrollAnimations() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar todos los elementos con clases de animación
+            document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // ==============================================
+        // SCROLL SPY PARA NAVEGACIÓN
+        // ==============================================
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollPos = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // ==============================================
+        // HEADER SCROLL EFFECT
+        // ==============================================
+        function initHeaderScroll() {
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // ==============================================
+        // ANIMACIONES DEL HERO
+        // ==============================================
+        function initHeroAnimations() {
+            // Animación de entrada escalonada para elementos del hero
+            const heroElements = document.querySelectorAll('.hero .fade-in');
+            heroElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('visible');
+                }, index * 200);
+            });
+            
+            // Efecto de partículas sutil en el hero
+            createHeroParticles();
+        }
+
+        // ==============================================
+        // EFECTO DE PARTÍCULAS EN HERO
+        // ==============================================
+        function createHeroParticles() {
+            const heroBg = document.querySelector('.hero-bg');
+            if (!heroBg) return;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 3 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = `rgba(${Math.random() * 100 + 155}, ${Math.random() * 100 + 155}, 255, ${Math.random() * 0.3 + 0.1})`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.boxShadow = '0 0 10px rgba(0, 102, 255, 0.5)';
+                particle.style.animation = `float ${Math.random() * 10 + 10}s linear infinite`;
+                
+                heroBg.appendChild(particle);
+            }
+            
+            // Añadir keyframes para la animación de flotar
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0%, 100% { transform: translateY(0) translateX(0); }
+                    25% { transform: translateY(-20px) translateX(10px); }
+                    50% { transform: translateY(-10px) translateX(-10px); }
+                    75% { transform: translateY(20px) translateX(5px); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // ==============================================
+        // VALIDACIÓN DE ENLACES WHATSAPP
+        // ==============================================
+        function validateWhatsAppLinks() {
+            const whatsappLinks = document.querySelectorAll('a[href*="wa.me"]');
+            
+            whatsappLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').includes('XXXXXXXX')) {
+                        e.preventDefault();
+                        showWhatsAppAlert();
+                    }
+                });
+            });
+        }
+
+        function showWhatsAppAlert() {
+            // Crear modal personalizado
+            const modal = document.createElement('div');
+            modal.style.position = 'fixed';
+            modal.style.top = '0';
+            modal.style.left = '0';
+            modal.style.width = '100%';
+            modal.style.height = '100%';
+            modal.style.background = 'rgba(0, 0, 0, 0.8)';
+            modal.style.display = 'flex';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            modal.style.zIndex = '9999';
+            modal.style.backdropFilter = 'blur(10px)';
+            
+            modal.innerHTML = `
+                <div style="background: var(--dark-card); padding: 40px; border-radius: var(--border-radius-lg); max-width: 500px; text-align: center;">
+                    <h3 style="margin-bottom: 20px; color: var(--accent-color);">⚠️ Configuración Requerida</h3>
+                    <p style="margin-bottom: 25px; color: var(--light-text-secondary);">
+                        Por favor, reemplaza <code style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">569XXXXXXXX</code> 
+                        en todos los enlaces de WhatsApp con tu número real.
+                    </p>
+                    <p style="margin-bottom: 30px; color: var(--light-text-tertiary); font-size: 0.9rem;">
+                        Formato: <code style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">https://wa.me/[código país][número sin +]</code><br>
+                        Ejemplo: <code style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">https://wa.me/56912345678</code>
+                    </p>
+                    <button id="closeModal" style="
+                        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+                        color: white;
+                        border: none;
+                        padding: 12px 30px;
+                        border-radius: var(--border-radius);
+                        font-family: var(--font-heading);
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: var(--transition-smooth);
+                    " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                        Entendido
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            document.getElementById('closeModal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+
+        // ==============================================
+        // SCROLL SUAVE MEJORADO
+        // ==============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href === '#') return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    
+                    // Cerrar menú móvil si está abierto
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+                    const menuToggle = document.getElementById('menuToggle');
+                    
+                    if (mobileMenu && mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                        mobileMenuOverlay.classList.remove('active');
+                        document.body.style.overflow = '';
+                        menuToggle.querySelector('i').classList.remove('fa-times');
+                        menuToggle.querySelector('i').classList.add('fa-bars');
+                    }
+                    
+                    // Scroll suave con offset para el header
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==============================================
+        // EFECTOS HOVER MEJORADOS
+        // ==============================================
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // ==============================================
+        // ANIMACIÓN DE TEXTO GRADIENTE EN HERO
+        // ==============================================
+        function animateHeroGradient() {
+            const heroTitle = document.querySelector('.hero h1');
+            if (!heroTitle) return;
+            
+            let hue = 0;
+            setInterval(() => {
+                hue = (hue + 0.5) % 360;
+                heroTitle.style.background = `linear-gradient(135deg, hsl(${hue}, 100%, 65%), hsl(${(hue + 60) % 360}, 100%, 65%))`;
+                heroTitle.style.webkitBackgroundClip = 'text';
+                heroTitle.style.backgroundClip = 'text';
+            }, 50);
+        }
+        
+        // Iniciar animación de gradiente (opcional)
+        // animateHeroGradient();
+    </script>
+</body>
+</html>
